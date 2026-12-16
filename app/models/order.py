@@ -63,8 +63,11 @@ class OrderItem(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     order_id: Mapped[int] = mapped_column(ForeignKey("orders.id"), index=True)
-    product_id: Mapped[int] = mapped_column(ForeignKey("products.id"))
+    variant_id: Mapped[int] = mapped_column(ForeignKey("product_variants.id"))
     product_name: Mapped[str] = mapped_column(String(200))
+    sku: Mapped[str] = mapped_column(String(50))
+    size: Mapped[str] = mapped_column(String(20))
+    color: Mapped[str] = mapped_column(String(30))
     unit_price: Mapped[Decimal] = mapped_column(Numeric(10, 2))
     quantity: Mapped[int]
 
