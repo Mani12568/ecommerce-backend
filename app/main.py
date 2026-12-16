@@ -3,7 +3,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.db.session import get_db
-from app.routers import auth, categories, products, users
+from app.routers import auth, cart, categories, products, users
 
 app = FastAPI(title="E-Commerce Backend", version="0.1.0")
 
@@ -11,6 +11,7 @@ app.include_router(auth.router)
 app.include_router(users.router)
 app.include_router(categories.router)
 app.include_router(products.router)
+app.include_router(cart.router)
 
 
 @app.get("/health")
