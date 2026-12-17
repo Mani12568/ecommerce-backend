@@ -30,8 +30,8 @@ class Payment(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     order_id: Mapped[int] = mapped_column(ForeignKey("orders.id"), index=True)
-    razorpay_order_id: Mapped[str] = mapped_column(String(100), index=True)
-    razorpay_payment_id: Mapped[str | None] = mapped_column(
+    gateway_order_id: Mapped[str] = mapped_column(String(100), index=True)
+    gateway_payment_id: Mapped[str | None] = mapped_column(
         String(100), unique=True, nullable=True
     )
     amount: Mapped[Decimal] = mapped_column(Numeric(10, 2))

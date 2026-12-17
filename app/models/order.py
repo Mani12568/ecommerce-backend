@@ -39,7 +39,7 @@ class Order(Base):
     )
     total_amount: Mapped[Decimal] = mapped_column(Numeric(10, 2))
     shipping_address: Mapped[str] = mapped_column(Text)
-    razorpay_order_id: Mapped[str | None] = mapped_column(
+    gateway_order_id: Mapped[str | None] = mapped_column(
         String(100), unique=True, nullable=True
     )
     created_at: Mapped[datetime] = mapped_column(

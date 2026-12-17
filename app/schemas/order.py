@@ -36,7 +36,7 @@ class OrderOut(BaseModel):
     status: OrderStatus
     total_amount: Decimal
     shipping_address: str
-    razorpay_order_id: str | None
+    gateway_order_id: str | None
     created_at: datetime
     updated_at: datetime
     items: list[OrderItemOut]
