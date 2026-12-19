@@ -4,6 +4,16 @@ This is the backend for Sonal Drape Studio, my family's women's clothing shop. I
 
 It is only an API, so there is no frontend. You can try everything through the Swagger docs that FastAPI generates.
 
+## Live demo
+
+The API is deployed on Render's free plan, with the database on Neon:
+
+**https://ecommerce-backend-rdbc.onrender.com/docs**
+
+The free plan puts the service to sleep after 15 minutes without traffic, so the first request after a break can take up to a minute while it wakes up. After that it responds normally.
+
+To try it, register a customer account with `POST /auth/register`, log in with the Authorize button, add a product to the cart, and check out. Paying for an order uses `POST /payments/mock-pay`, which pretends to be the gateway's checkout popup.
+
 ## What it does
 
 - People can register and log in. There are two roles, customer and admin.
